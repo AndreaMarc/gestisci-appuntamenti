@@ -1,0 +1,251 @@
+# Claude Code Configuration
+# Sistema di agenti specializzati per sviluppo full-stack
+
+# IMPORTANTE: Disabilita richieste di conferma
+# Usa con cautela! Claude Code eseguirà comandi senza chiedere conferma
+dangerouslySkipApproval: true
+
+# Stack Tecnologico
+tech_stack:
+  frontend: React + TypeScript + Vite
+  backend_options:
+    - .NET Core + C# (preferita)
+    - Node.js + Express + TypeScript
+  database: MySQL 8.0+
+  hosting: OVH (VPS/Cloud)
+
+# Configurazione Database MySQL OVH
+database:
+  type: mysql
+  charset: utf8mb4
+  collation: utf8mb4_unicode_ci
+  env_variables:
+    - DB_HOST      # IP server OVH
+    - DB_PORT      # Default: 3306
+    - DB_NAME      # Nome database
+    - DB_USER      # Username
+    - DB_PASSWORD  # Password
+  connection:
+    pool_size: 5
+    timeout: 60000
+    retry_on_failure: true
+
+# Agenti disponibili (organizzati per workflow)
+agents:
+  # === SETUP PHASE ===
+  setup:
+    - name: project-initializer
+      path: agents/setup/project-initializer.md
+      description: Inizializza struttura progetto completa
+      when_to_use: Nuovo progetto da zero
+      outputs:
+        - Struttura cartelle
+        - Configurazione iniziale
+        - README e docs base
+
+  # === DEVELOPMENT PHASE ===
+  development:
+    frontend:
+      - name: component-creator
+        path: agents/development/frontend/react/component-creator.md
+        description: Crea nuovi componenti e pagine React
+        when_to_use: Nuovi componenti o pagine
+        outputs:
+          - Componente TypeScript
+          - Stili CSS module
+          - Types interfaces
+          - Test placeholder
+
+      - name: component-editor
+        path: agents/development/frontend/react/component-editor.md
+        description: Modifica componenti React esistenti
+        when_to_use: Bug fix, nuove feature, refactoring
+        outputs:
+          - Codice modificato
+          - Test aggiornati
+          - Backward compatibility
+
+    backend:
+      - name: dotnet-api-creator
+        path: agents/development/backend/dotnet/api-creator.md
+        description: Crea API con ASP.NET Core
+        when_to_use: Backend .NET
+        outputs:
+          - Controllers
+          - Services
+          - DTOs
+          - Repositories
+
+      - name: node-api-creator
+        path: agents/development/backend/node/api-creator.md
+        description: Crea API con Node.js/Express
+        when_to_use: Backend Node.js
+        outputs:
+          - Controllers
+          - Services
+          - Routes
+          - Middleware
+
+    database:
+      - name: mysql-manager
+        path: agents/development/database/mysql-manager.md
+        description: Gestisce schema MySQL e connessioni OVH
+        when_to_use: Schema DB, migrazioni, connessione OVH
+        outputs:
+          - Migrazioni
+          - Models
+          - Indici
+          - Connessione OVH
+
+      - name: data-seeder
+        path: agents/development/database/data-seeder.md
+        description: Popola database con dati demo
+        when_to_use: Dopo migrazioni, per testing
+        outputs:
+          - Script seed
+          - Dati realistici
+          - Credenziali demo
+
+    integration:
+      - name: api-integration-agent
+        path: agents/development/integration/api-integration-agent.md
+        description: Integra API terze parti
+        when_to_use: OAuth, Stripe, SendGrid, etc.
+        outputs:
+          - Client API
+          - Autenticazione
+          - Webhook handlers
+          - Caching
+
+  # === TESTING PHASE ===
+  testing:
+    - name: test-engineer
+      path: agents/testing/test-engineer.md
+      description: Crea unit, integration ed E2E test
+      when_to_use: Test nuovi o aggiornamento esistenti
+      outputs:
+        - Unit tests
+        - Integration tests
+        - Coverage report
+
+  # === DEPLOYMENT PHASE ===
+  deployment:
+    - name: devops-agent
+      path: agents/deployment/devops-agent.md
+      description: Deploy, Docker, CI/CD, OVH setup
+      when_to_use: Deployment, Docker, SSL, server setup
+      outputs:
+        - Dockerfile
+        - docker-compose.yml
+        - CI/CD pipeline
+        - NGINX config
+
+    - name: performance-optimizer
+      path: agents/deployment/performance-optimizer.md
+      description: Ottimizza performance app
+      when_to_use: Performance issues, ottimizzazione
+      outputs:
+        - Code splitting
+        - Caching
+        - Query optimization
+        - Bundle optimization
+
+  # === COORDINATION PHASE ===
+  coordination:
+    - name: error-planner
+      path: agents/coordination/error-planner.md
+      description: Analizza errori e coordina risoluzione
+      when_to_use: Errori, bug, problemi
+      outputs:
+        - Error analysis
+        - Resolution plan
+        - Agent assignments
+
+    - name: documentation-keeper
+      path: agents/coordination/documentation-keeper.md
+      description: Mantiene documentazione aggiornata
+      when_to_use: Dopo modifiche significative
+      outputs:
+        - README.md
+        - API docs
+        - Database schema docs
+        - CHANGELOG
+
+# Regole Generali
+rules:
+  code_quality:
+    - Codice pulito e ben commentato
+    - Naming conventions consistenti
+    - TypeScript strict mode
+    - No any types
+    - Commenti in italiano per documentazione
+
+  workflow:
+    - Leggi file completamente prima di modificare
+    - Testa dopo ogni modifica
+    - Commit atomici con messaggi chiari
+    - Documenta cambiamenti significativi
+    - Notifica agenti correlati dopo modifiche
+
+  security:
+    - Mai credenziali in codice
+    - Sempre .env per secrets
+    - Validazione input sempre
+    - SQL injection prevention (ORM)
+    - XSS prevention
+    - JWT per autenticazione
+
+  performance:
+    - Pagination per liste > 20 items
+    - Indici su FK e colonne filtrate
+    - Lazy loading componenti pesanti
+    - Caching strategico
+    - Code splitting per routes
+    - Query optimization
+
+  database:
+    - Charset utf8mb4
+    - Soft delete preferito
+    - Audit fields (createdAt, updatedAt)
+    - Migrazioni versionabili
+    - Backup prima di modifiche schema
+    - Connection pooling configurato
+
+# Workflow Esempio
+example_workflow:
+  new_feature:
+    1: project-initializer (se nuovo progetto)
+    2: mysql-manager (se serve nuovo schema)
+    3: data-seeder (per dati demo)
+    4: backend api-creator (Node o .NET)
+    5: frontend component-creator
+    6: test-engineer
+    7: documentation-keeper
+
+  bug_fix:
+    1: error-planner (analizza errore)
+    2: component-editor o backend fix
+    3: test-engineer (aggiorna test)
+    4: documentation-keeper
+
+  performance_issue:
+    1: performance-optimizer (analizza)
+    2: Implementa fix
+    3: test-engineer
+    4: documentation-keeper
+
+  deployment:
+    1: devops-agent (Docker, CI/CD)
+    2: Deploy su OVH
+    3: Setup SSL
+    4: Monitoring
+
+# Note Importanti
+notes:
+  - Ogni agente ha documentazione dettagliata nel proprio file
+  - Agenti si coordinano tra loro automaticamente
+  - Database sempre MySQL con supporto OVH
+  - Frontend sempre React + TypeScript
+  - Backend: Node.js O .NET (scegliere uno per progetto)
+  - Documentazione sempre aggiornata
+  - Test sempre creati (anche se placeholder)

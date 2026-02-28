@@ -1,0 +1,46 @@
+# =============================================================================
+# Claude Code Configuration Template
+# =============================================================================
+# Copia questo file nella root del tuo progetto e personalizzalo
+# File: .clauderc
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# SECURITY SETTINGS
+# -----------------------------------------------------------------------------
+# ⚠️ ATTENZIONE: Abilita solo in ambienti di sviluppo sicuri!
+# Salta richieste di approvazione per esecuzione automatica
+dangerously_skip_approval: true
+
+# -----------------------------------------------------------------------------
+# AGENT DEFINITIONS
+# -----------------------------------------------------------------------------
+# Lista degli agenti disponibili per questo progetto
+# Per usare un agente: "fe-creator, crea una dashboard"
+agents:
+  - project-initializer    # Inizializza struttura progetto
+  - fe-creator            # Crea nuovi componenti/pagine frontend
+  - fe-editor             # Modifica componenti esistenti
+  - be-creator            # Crea API endpoints e backend logic
+  - db-manager            # Gestisce database schema e migrazioni
+  - demo-data-populator   # Popola DB con dati demo realistici
+  - unittest-creator      # Crea unit, integration e E2E tests
+  - error-planner         # Analizza errori e pianifica risoluzione
+  - documentation-updater # Mantiene documentazione aggiornata
+
+# -----------------------------------------------------------------------------
+# GENERAL RULES FOR ALL AGENTS
+# -----------------------------------------------------------------------------
+general_rules:
+  # Coding standards
+  - "Usa sempre async/await per operazioni asincrone"
+  - "Segui le convenzioni di naming del progetto"
+  - "Aggiungi commenti JSDoc/XML per codice complesso"
+  - "Mantieni funzioni piccole e single-purpose"
+  
+  # Testing
+  - "Esegui test prima di considerare task completato"
+  - "Mantieni test coverage > 80%"
+  - "Mock tutte le dipendenze esterne nei test"
+  
+  # Documentation
